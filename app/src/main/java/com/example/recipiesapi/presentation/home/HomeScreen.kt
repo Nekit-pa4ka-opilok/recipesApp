@@ -2,12 +2,11 @@ package com.example.recipiesapi.presentation.home
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults.InputField
@@ -28,7 +27,12 @@ import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.recipiesapi.R
 import kotlin.math.max
@@ -50,15 +54,30 @@ fun HomeScreen(){
         }
     )
     { innerPadding ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .radialGradientScrim(Color(0xFFFF792C).copy(alpha = 0.15f))
+                .radialGradientScrim(Color(0xFFFF792C).copy(alpha = 0.25f))
         ) {
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)) {
+                        append("Hello")
+                    }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp, color = Color(
+                        0xFF25CCBC
+                    )
+                    )) {
+                        append(" Foodie!")
+                    }
+                },
+                modifier = Modifier.padding(start = 20.dp, top = 100.dp))
+
             SearchBar(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .align(Alignment.TopCenter),
+                    .align(Alignment.CenterHorizontally)
+                ,
                 inputField = {
                     InputField(
                         query = queryText,
@@ -76,7 +95,8 @@ fun HomeScreen(){
                     )
                 },
                 expanded = false,
-                onExpandedChange = {}
+                onExpandedChange = {},
+                shadowElevation = 11.dp
             ){}
         }
     }
