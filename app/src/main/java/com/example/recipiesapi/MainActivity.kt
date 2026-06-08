@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.recipiesapi.presentation.home.HomeScreen
+import com.example.recipiesapi.presentation.navigation.Navigation
 import com.example.recipiesapi.ui.theme.RecipiesAPITheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecipiesAPITheme {
-                HomeScreen()
+                Navigation()
             }
         }
     }
