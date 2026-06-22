@@ -1,4 +1,4 @@
-package com.example.recipiesapi.presentation.home
+package com.example.recipiesapi.presentation.screens.home
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
