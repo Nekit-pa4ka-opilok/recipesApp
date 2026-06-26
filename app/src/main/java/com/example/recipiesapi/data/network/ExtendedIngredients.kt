@@ -13,7 +13,7 @@ data class ExtendedIngredients (
   @SerializedName("nameClean"    ) var nameClean    : String?           = null,
   @SerializedName("original"     ) var original     : String?           = null,
   @SerializedName("originalName" ) var originalName : String?           = null,
-  @SerializedName("amount"       ) var amount       : Int?              = null,
+  @SerializedName("amount"       ) var amount       : Double?              = null,
   @SerializedName("unit"         ) var unit         : String?           = null,
   @SerializedName("meta"         ) var meta         : ArrayList<String> = arrayListOf(),
   @SerializedName("measures"     ) var measures     : Measures?         = Measures()

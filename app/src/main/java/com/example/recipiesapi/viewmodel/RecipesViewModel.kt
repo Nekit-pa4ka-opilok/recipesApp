@@ -13,6 +13,7 @@ import com.example.recipiesapi.data.network.data.RecipesRepository
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import java.net.SocketTimeoutException
 
 sealed interface RecipesUiState{
     data class Success(val getRandomRecipesList: List<Recipe>) : RecipesUiState
@@ -30,14 +31,34 @@ class RecipesViewModel(private val recipesRepository: RecipesRepository) : ViewM
     fun getRecipes(number: Int = 1, includeTags: String = "vegan", excludeTags: String = "glutenFree", includeNutrition: Boolean = true){
         viewModelScope.launch {
             recipesUiState = RecipesUiState.Loading
-            recipesUiState =
-                try {
-                    RecipesUiState.Success(recipesRepository.getRecipes(number, includeTags, excludeTags, includeNutrition))
-                } catch (e: IOException){
-                    RecipesUiState.Error
-                } catch (e: HttpException){
+            recipesUiState = try {
+                val result = recipesRepository.getRecipes(
+                    number,
+                    includeTags,
+                    excludeTags,
+                    includeNutrition
+                )
+
+                if (result.isNotEmpty()) {
+                    RecipesUiState.Success(result)
+                } else {
+                    // ← Если список пустой, возможно ошибка
                     RecipesUiState.Error
                 }
+            } catch (e: SocketTimeoutException) {
+                // ← Специальная обработка таймаута
+                e.printStackTrace()
+                RecipesUiState.Error
+            } catch (e: IOException) {
+                e.printStackTrace()
+                RecipesUiState.Error
+            } catch (e: HttpException) {
+                e.printStackTrace()
+                RecipesUiState.Error
+            } catch (e: Exception) {
+                e.printStackTrace()
+                RecipesUiState.Error
+            }
         }
     }
     companion object{

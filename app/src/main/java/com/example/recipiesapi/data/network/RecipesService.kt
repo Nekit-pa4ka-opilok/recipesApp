@@ -11,5 +11,6 @@ interface RecipesService {
         @Query("include-tags") includeTags: String? = null,
         @Query("exclude-tags") excludeTags: String? = null,
         @Query("includeNutrition") includeNutrition: Boolean? = null,
+        @Query("apiKey") apiKey: String = "d22b4028cb24445681099a184c59f556"
     ): RandomRecipesList
 }
