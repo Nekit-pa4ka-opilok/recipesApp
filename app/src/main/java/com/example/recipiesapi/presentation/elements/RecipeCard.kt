@@ -1,9 +1,14 @@
 package com.example.recipiesapi.presentation.elements
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -15,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -22,7 +28,10 @@ import com.example.recipiesapi.R
 import com.example.recipiesapi.data.network.data.Recipe
 
 @Composable
-fun RecipeCard(recipe: Recipe, modifier: Modifier){
+fun RecipeCard(
+    recipe: Recipe,
+    modifier: Modifier
+){
     Card(
         modifier = modifier
             .padding(4.dp)
@@ -50,6 +59,25 @@ fun RecipeCard(recipe: Recipe, modifier: Modifier){
                 contentDescription = stringResource(id = R.string.content_description),
                 contentScale = ContentScale.Crop
             )
+        }
+    }
+}
+@Preview
+@Composable
+fun PrevCard(){
+    RecipeCard(Recipe("recipe", "null", "null"), Modifier)
+}
+
+@Composable
+fun RecipeGridScreen(
+    recipes: List<Recipe>,
+    modifier: Modifier
+){
+    LazyVerticalGrid(columns = GridCells.Adaptive(150.dp),
+        contentPadding = PaddingValues(4.dp)
+    ) {
+        itemsIndexed(recipes){ _, recipe ->
+            RecipeCard(recipe, modifier)
         }
     }
 }

@@ -35,13 +35,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.recipiesapi.R
+import com.example.recipiesapi.presentation.elements.RecipeGridScreen
+import com.example.recipiesapi.presentation.screens.Error.ErrorScreen
+import com.example.recipiesapi.presentation.screens.loading.LoadingScreen
+import com.example.recipiesapi.viewmodel.RecipesUiState
 import kotlin.math.max
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@Preview(showBackground = true)
+//@Preview(showBackground = true)
 @Composable
-fun HomeScreen(){
+fun HomeScreen(
+    recipesUiState: RecipesUiState,
+    retryAction: () -> Unit,
+    modifier: Modifier
+){
     var queryText by remember {
         mutableStateOf("")
     }
@@ -98,6 +106,15 @@ fun HomeScreen(){
                 onExpandedChange = {},
                 shadowElevation = 11.dp
             ){}
+            Text("recipes")
+            when(recipesUiState){
+                is RecipesUiState.Loading -> LoadingScreen(modifier)
+                is RecipesUiState.Success -> {RecipeGridScreen(
+                    recipes = recipesUiState.getRandomRecipesList,
+                    modifier = modifier
+                )}
+                is RecipesUiState.Error -> ErrorScreen(retryAction, modifier)
+            }
         }
     }
 }

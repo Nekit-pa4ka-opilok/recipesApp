@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.Modifier
 import com.example.recipiesapi.presentation.navigation.Navigation
 import com.example.recipiesapi.ui.theme.RecipiesAPITheme
 
@@ -13,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecipiesAPITheme {
-                Navigation()
+                App(modifier = Modifier)
             }
         }
     }
