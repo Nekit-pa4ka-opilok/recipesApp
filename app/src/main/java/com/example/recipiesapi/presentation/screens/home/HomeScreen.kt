@@ -34,16 +34,19 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recipiesapi.R
+import com.example.recipiesapi.presentation.elements.ClosedAppBar
+import com.example.recipiesapi.presentation.elements.OpenedAppBar
 import com.example.recipiesapi.presentation.elements.RecipeGridScreen
 import com.example.recipiesapi.presentation.screens.Error.ErrorScreen
 import com.example.recipiesapi.presentation.screens.loading.LoadingScreen
 import com.example.recipiesapi.viewmodel.RecipesUiState
+import com.example.recipiesapi.viewmodel.RecipesViewModel
 import kotlin.math.max
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-//@Preview(showBackground = true)
 @Composable
 fun HomeScreen(
     recipesUiState: RecipesUiState,
@@ -81,31 +84,38 @@ fun HomeScreen(
                 },
                 modifier = Modifier.padding(start = 20.dp, top = 100.dp))
 
-            SearchBar(
-                modifier = Modifier
-                    .padding(innerPadding)
-                    .align(Alignment.CenterHorizontally)
-                ,
-                inputField = {
-                    InputField(
-                        query = queryText,
-                        onQueryChange = { queryText = it },
-                        onSearch = {},
-                        expanded = false,
-                        onExpandedChange = {},
-                        enabled = true,
-                        placeholder = {Text("Search Recipe")},
-                        leadingIcon = {
-                            Icon(painterResource(id = R.drawable.ic_search),
-                                contentDescription = null)
-                        },
-                        interactionSource = null
-                    )
-                },
-                expanded = false,
-                onExpandedChange = {},
-                shadowElevation = 11.dp
-            ){}
+//            SearchBar(
+//                modifier = Modifier
+//                    .padding(innerPadding)
+//                    .align(Alignment.CenterHorizontally)
+//                ,
+//                inputField = {
+//                    InputField(
+//                        query = queryText,
+//                        onQueryChange = { queryText = it },
+//                        onSearch = {},
+//                        expanded = false,
+//                        onExpandedChange = {},
+//                        enabled = true,
+//                        placeholder = {Text("Search Recipe")},
+//                        leadingIcon = {
+//                            Icon(painterResource(id = R.drawable.ic_search),
+//                                contentDescription = null)
+//                        },
+//                        interactionSource = null
+//                    )
+//                },
+//                expanded = false,
+//                onExpandedChange = {},
+//                shadowElevation = 11.dp
+//            ){}
+            ClosedAppBar {  }
+            OpenedAppBar(
+                "search",
+                onTextChange = { },
+                onCloseClicked = { },
+                onSearchClicked = { }
+            )
             Text("recipes")
             when(recipesUiState){
                 is RecipesUiState.Loading -> LoadingScreen(modifier)
@@ -131,4 +141,15 @@ fun Modifier.radialGradientScrim(color: Color): Modifier {
         }
     }
     return this.background(radialGradient)
+}
+@Preview(showBackground = true)
+@Composable
+fun PrevHome(){
+    val recipesViewModel: RecipesViewModel =
+        viewModel(factory = RecipesViewModel.Factory)
+    HomeScreen(
+        recipesUiState = recipesViewModel.recipesUiState,
+        retryAction = {},
+        modifier = Modifier
+    )
 }

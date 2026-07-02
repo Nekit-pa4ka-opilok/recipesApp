@@ -4,6 +4,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -48,10 +49,13 @@ fun RecipeCard(
                         .padding(top = 4.dp, bottom = 8.dp)
                 )
             }
+            println("Loading image: ${recipe.image}")
             AsyncImage(
-                modifier = modifier.fillMaxWidth(),
+                modifier = modifier.fillMaxWidth()
+                    .height(100.dp)
+                ,
                 model = ImageRequest.Builder(context = LocalContext.current)
-                    .data(recipe.image?.replace("http", "https"))
+                    .data(recipe.image)
                     .crossfade(true)
                     .build(),
                 error = painterResource(id = R.drawable.ic_recipe96),
